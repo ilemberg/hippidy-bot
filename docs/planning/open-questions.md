@@ -262,6 +262,69 @@ pull request, with a token that can only comment, never approve. **Answered 2026
 monthly cap ($10 unless set), and pauses itself at it. **Answered 2026-11-26 (decision 214),
 as recommended.**
 
+## H. Blocks wave 5: the tracker is the product
+
+Asked on 2026-12-07, after wave 4. The idea: the tracker itself is the product. A ticket holds
+everything an agent needs to work it (context, decisions), and the same records give every
+audience a live view at its own level: the team, its leadership, and other teams that only want
+the status. Humans lead, decide and design; agents do the work, code or not, and keep
+everything up to date. Most of the records exist (tasks, goals, decisions, waits, areas, the
+scorecard); the tracker as the centre and the views for each audience are new.
+
+**H1. Replace Jira and Linear, or sit on top of them?** *Recommendation:* sit on top; be the
+tracker only for teams with none (178). **Answered 2026-12-13 (decision 225): not accepted.
+Replace them, and the wiki with them, so a team stops paying for both.**
+
+**H2. Who is it for first?** "Leadership and other teams" implies an organisation, and so far
+there is one user and eight conversations. *Recommendation:* our own team on this repository,
+with one real person outside it judging the status view. Since 225, the first bill it replaces
+is ours: hippidy-bot's own tickets and pages move from Jira and Confluence into the built-in
+tracker and wiki. No second workspace yet.
+
+**H3. What is the unit a stakeholder looks at?** *Recommendation:* the goal, a feature (4.4).
+Tickets sit under it; decisions and waits attach to both. Leadership sees a ticket only by
+clicking.
+
+**H4. Who writes a ticket's context?** If people must fill it in, it rots as in every
+tracker. *Recommendation:* the system assembles it from the records (the decisions near it,
+the area's owner, its threads, its brief, its pull requests, its open waits). People correct it.
+
+**H5. Who writes the status?** *Recommendation:* nobody. State is computed from facts (merged,
+blocked on whom, the checker's concerns). A model writes one short summary per goal, at most
+once a day, with every claim linked to its record.
+
+**H6. What may someone outside the team see?** Today anyone signed in sees everything,
+decisions from private channels included (224). *Recommendation:* a read-only page per goal
+with the computed status and only decisions marked as shareable. Sign-in stays required; no
+public links.
+
+**H7. What is the one view?** A board is what everyone already has. *Recommendation:* a page
+per goal that answers three questions (on track? blocked on whom? what changed and what was
+decided this week?) with what waits on the reader first, and a list of all goals above it.
+
+**H8. How live is "always updating"?** Realtime means browsers reading the database, and only
+the API does (rule 1 of `wave-1.md`). *Recommendation:* fresh on load, and a poll every 30
+seconds.
+
+**H9. Before or after turning on what is built?** Nothing of waves 2 to 4 has run in
+production: the web app has no Vercel project (checked 2026-12-13), and on 2026-12-04
+`SLACK_WORKSPACE_ID` was not set, so no job ran. *Recommendation:* the setup by hand and the live checks first, then this as wave 5.
+
+**H10 (new with 225). Does replacing reach GitHub and Slack?** The goal named all four.
+*Recommendation:* not yet. The tracker and the wiki first: their content is records we already
+keep. Slack stays where people talk to the bot and GitHub where code is reviewed and merged,
+until work can be started and steered from the web app alone.
+
+**H11 (new with 225). How small a tracker would a team switch to?** Matching Jira feature for
+feature is years of work. *Recommendation:* a ticket with a status, an owner (a person or an
+agent), a priority, a goal and comments; an import from Jira and Linear; no sprints, custom
+fields or workflows until a team asks for one.
+
+**H12. Is the first worker that does not write code in wave 5?** The goal's examples include a
+presentation made by agents for a marketing team; every worker today writes code.
+*Recommendation:* yes, one: a worker that writes a document into the built-in wiki from a
+brief, through the same brief and Start as a change (2.1).
+
 ## Things not yet mentioned at all
 
 - **Secrets.** Where each one lives (Vercel env, Anthropic vault, GitHub App key) and how it
