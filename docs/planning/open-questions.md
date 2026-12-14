@@ -313,7 +313,8 @@ production: the web app has no Vercel project (checked 2026-12-13), and on 2026-
 **H10 (new with 225). Does replacing reach GitHub and Slack?** The goal named all four.
 *Recommendation:* not yet. The tracker and the wiki first: their content is records we already
 keep. Slack stays where people talk to the bot and GitHub where code is reviewed and merged,
-until work can be started and steered from the web app alone.
+until work can be started and steered from the web app alone. **Answered 2026-12-14 (decision
+226): not accepted. All four are replaced: chat and code review are built in too.**
 
 **H11 (new with 225). How small a tracker would a team switch to?** Matching Jira feature for
 feature is years of work. *Recommendation:* a ticket with a status, an owner (a person or an
@@ -324,6 +325,21 @@ fields or workflows until a team asks for one.
 presentation made by agents for a marketing team; every worker today writes code.
 *Recommendation:* yes, one: a worker that writes a document into the built-in wiki from a
 brief, through the same brief and Start as a change (2.1).
+
+**H13 (new with 226). In what order are the four replaced?** Building all four before any is
+used repeats waves 2 to 4, which were built and never switched on. *Recommendation:* the
+tracker and the wiki, then chat, then code review. Each is used by our own team, in place of
+what it replaces, before the next one starts.
+
+**H14 (new with 226). What does replacing GitHub cover?** GitHub is a git host, a review tool,
+a merge button and CI. *Recommendation:* review and merge first, in the web app, over a
+repository still kept on a git host; our own hosting and CI later, when a team asks. Only a
+person merges (117), wherever the button is.
+
+**H15 (new with 226). How small a chat would a team switch to?** *Recommendation:* threads on
+goals and tickets, mentions of people and of the bot, and notifications. No general channels,
+direct messages between people or calls until a team asks. The Slack adapter stays as it is
+until our own team has left Slack; the API is already channel-agnostic.
 
 ## Things not yet mentioned at all
 
