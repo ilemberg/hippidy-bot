@@ -19,7 +19,7 @@ describe("the seed", () => {
       `select status, count(*)::int as n from decisions where origin = 'import' group by status
        order by status`,
     );
-    expect(rows).toContainEqual({ status: "superseded", n: 5 });
+    expect(rows).toContainEqual({ status: "superseded", n: 6 });
     const [one] = await db.query(
       `select statement, status, decided_by_name, decided_at::date::text as day
        from decisions where origin = 'import' and origin_ref = '173'`,
@@ -30,6 +30,20 @@ describe("the seed", () => {
       day: "2026-11-25",
     });
     expect(String(one?.statement)).toMatch(/^Replaces 136 and 137/);
+  });
+
+  it("marks an entry seeded earlier as superseded when a later seed's entry replaces it", async () => {
+    // A seed never changes an entry it has imported, so 225 replacing 178 needed its own
+    // migration.
+    const rows = await db.query(
+      `select d.origin_ref, d.status, old.origin_ref as supersedes
+       from decisions d left join decisions old on old.id = d.supersedes_id
+       where d.origin = 'import' and d.origin_ref in ('178', '225') order by d.origin_ref`,
+    );
+    expect(rows).toEqual([
+      { origin_ref: "178", status: "superseded", supersedes: null },
+      { origin_ref: "225", status: "active", supersedes: "178" },
+    ]);
   });
 
   it("finds decisions by words, through the full-text index", async () => {

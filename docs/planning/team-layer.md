@@ -67,6 +67,12 @@ instructions.
 
 ## What stays outside: providers
 
+**Changed 2026-12-13 (decision 225):** the built-in tracker and wiki are the home for tasks
+and documents. They replace Jira and Confluence; they are no longer an option beside them.
+Jira and Confluence stay connected as what a team reads and imports from while it moves. The
+rest of this section is as it was written, under 178, and wave 5 will rewrite it. Decision
+226 extends the replacement to Slack and GitHub: a built-in chat and built-in code review.
+
 Decision 178. The four records are always ours. Tasks and documents live behind a provider:
 
 - Work items: Jira (works today), a built-in tracker (to be built), others later.

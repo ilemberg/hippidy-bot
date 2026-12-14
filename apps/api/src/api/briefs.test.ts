@@ -245,7 +245,10 @@ describe("what the review of 3.4 found", () => {
 
   it("sends nothing when only standing items are left: nothing is new", async () => {
     await waitOn("U1", "U2", "review the ranking");
-    await db.query(`update waits set created_at = now() - interval '10 days'`);
+    // Ten days before the brief's own clock, not the machine's: the run's "now" is fixed.
+    await db.query(`update waits set created_at = $1::timestamptz - interval '10 days'`, [
+      monday.toISOString(),
+    ]);
     const slack = new FakeDirect();
     slack.zones = { U2: "America/New_York" };
     expect(await runBriefs(deps(slack), log)).toEqual({ sent: 0, empty: 1, failed: 0 });
